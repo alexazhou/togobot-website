@@ -3,6 +3,8 @@ import { t } from '../i18n.js';
 import { links } from '../content.js';
 
 function href(link) {
+  // 直接写全 URL 的外链（如社区 Linux.do / V2EX）；其余外链走 content.js 的 links 常量表。
+  if (/^https?:\/\//.test(link.href)) return link.href;
   return link.ext ? links[link.href] : link.href;
 }
 </script>

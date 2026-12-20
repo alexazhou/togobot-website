@@ -8,12 +8,12 @@
 export const links = {
   repo: 'https://github.com/alexazhou/togobot',
   releases: 'https://github.com/alexazhou/togobot/releases',
-  docker: 'https://github.com/alexazhou/togobot/blob/main/docs/manual/DOCKER.md',
+  docker: 'https://github.com/alexazhou/togobot/blob/master/docs/manual/DOCKER.md',
   dockerImage: 'https://github.com/alexazhou/togobot/pkgs/container/togospace',
-  privacy: 'https://github.com/alexazhou/togobot/blob/main/PRIVACY.md',
-  license: 'https://github.com/alexazhou/togobot/blob/main/LICENSE',
+  privacy: 'https://github.com/alexazhou/togobot/blob/master/PRIVACY.md',
+  license: 'https://github.com/alexazhou/togobot/blob/master/LICENSE',
   issues: 'https://github.com/alexazhou/togobot/issues',
-  docs: 'https://github.com/alexazhou/togobot/blob/main/docs/manual/DOCKER.md',
+  docs: 'https://github.com/alexazhou/togobot/blob/master/docs/manual/DOCKER.md',
   tsp: 'https://github.com/alexazhou/TSP',
 };
 
