@@ -1,5 +1,6 @@
 <script setup>
 import { t } from '../i18n.js';
+import { cdnUrl } from '../imageSources.js';
 </script>
 
 <template>
@@ -8,7 +9,7 @@ import { t } from '../i18n.js';
       <div class="story-grid">
         <div class="story-mark" v-reveal>
           <img
-            src="/images/husky-mark.png"
+            :src="cdnUrl('/images/husky-mark.png')"
             :alt="t().story.imgAlt"
             width="448"
             height="600"

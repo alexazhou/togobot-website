@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { t, locale } from '../i18n.js';
 import { blurStyle, dimsFor } from '../blurPlaceholders.js';
-import { webpFor } from '../imageSources.js';
+import { webpFor, cdnUrl } from '../imageSources.js';
 
 const activeIndex = ref(0);
 // 已加载完成的图片 src 集合：未加载完时 figure 显示模糊占位（is-loading → img opacity 0）
@@ -24,7 +24,7 @@ function selectTab(i) {
 function preload() {
   for (const tab of tabs.value) {
     const img = new Image();
-    img.src = webpFor(tab.img);
+    img.src = webpFor(cdnUrl(tab.img));
   }
 }
 
@@ -67,9 +67,9 @@ watch(locale, () => {
         >
           <Transition name="swap" mode="out-in">
             <picture :key="active.id + active.img">
-              <source :srcset="webpFor(active.img)" type="image/webp" />
+              <source :srcset="webpFor(cdnUrl(active.img))" type="image/webp" />
               <img
-                :src="active.img"
+                :src="cdnUrl(active.img)"
                 :alt="active.label"
                 :width="activeDims[0]"
                 :height="activeDims[1]"

@@ -2,6 +2,7 @@
 import UiIcon from './UiIcon.vue';
 import { t } from '../i18n.js';
 import { links } from '../content.js';
+import { cdnUrl } from '../imageSources.js';
 </script>
 
 <template>
@@ -27,7 +28,7 @@ import { links } from '../content.js';
 
         <div class="cta-community">
           <img
-            src="/images/wechat.jpg"
+            :src="cdnUrl('/images/wechat.jpg')"
             :alt="t().download.qrAlt"
             width="480"
             height="379"

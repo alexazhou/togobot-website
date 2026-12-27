@@ -151,6 +151,7 @@ vercel --prod     # 发布生产
 
 - **只写已实现的能力**。文案来自 TogoBot 仓库的 `README.md` / `README_EN.md`、`docs/manual/DOCKER.md` 与产品界面实拍；不写路线图或未上线功能。
 - **外链常量**集中在 `src/content.js` 的 `links`（仓库、Releases、Docker 指南、PRIVACY、LICENSE、Issues）。改地址只改这一处（页脚里的外链用同一张表）。
+- **图片托管**：图片上传到 Cloudflare R2 桶 `togobot-website-images`（公开地址见 `src/imageSources.js` 的 `IMAGE_BASE`），页面用 `cdnUrl()` 拼地址；把 `IMAGE_BASE` 置空即可回退同源 `/images/`（Pages 静态文件，二者内容相同）。
 - **截图素材**来自 TogoBot 仓库 `image/` 目录下的原始 PNG（产品界面实拍原分辨率；`cn/mobile.png` 为 828×1792 竖图）。每张同位置再放一份**无损 WebP**（同名 `.webp`，像素无损、体积约为 PNG 的 1/3），页面用 `<picture>` 优先取 WebP、老浏览器回退 PNG。加载期间用 `src/blurPlaceholders.js` 里的 24px 模糊占位图垫底，原图加载完淡入。替换截图：同名同路径覆盖 `public/images/**`（同时更新 `.webp` 与 blur 占位）即可。
 - **改文案**：同时改 `content.js` 的 `zh` 与 `en` 两段，保持键名一致；缺键会在页面上直接暴露为空白。
 - **加区块**：新建 `src/components/XxxSection.vue`，在 `content.js` 加同名键，再挂到 `App.vue` 的 `<main>` 里。

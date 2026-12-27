@@ -1,6 +1,7 @@
 <script setup>
 import { t } from '../i18n.js';
 import { links } from '../content.js';
+import { cdnUrl } from '../imageSources.js';
 
 function href(link) {
   // 直接写全 URL 的外链（如社区 Linux.do / V2EX）；其余外链走 content.js 的 links 常量表。
@@ -15,7 +16,7 @@ function href(link) {
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a class="footer-brand" href="#top" aria-label="TogoBot">
-            <img src="/images/logo.png" alt="" width="30" height="40" loading="lazy" />
+            <img :src="cdnUrl('/images/logo.png')" alt="" width="30" height="40" loading="lazy" />
             <span>TogoBot</span>
           </a>
           <p class="footer-tagline">{{ t().footer.tagline }}</p>

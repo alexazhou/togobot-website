@@ -4,7 +4,7 @@ import UiIcon from './UiIcon.vue';
 import { t } from '../i18n.js';
 import { links } from '../content.js';
 import { blurStyle } from '../blurPlaceholders.js';
-import { webpFor } from '../imageSources.js';
+import { webpFor, cdnUrl } from '../imageSources.js';
 
 const heroImg = '/images/hero-team.png';
 const heroLoaded = ref(false);
@@ -45,9 +45,9 @@ const heroLoaded = ref(false);
       <div class="hero-art" v-reveal="180">
         <div class="hero-art-frame" :class="{ 'is-loading': !heroLoaded }" :style="blurStyle(heroImg)">
           <picture>
-            <source :srcset="webpFor(heroImg)" type="image/webp" />
+            <source :srcset="webpFor(cdnUrl(heroImg))" type="image/webp" />
             <img
-              :src="heroImg"
+              :src="cdnUrl(heroImg)"
               :alt="t().hero.artAlt"
               width="1408"
               height="768"

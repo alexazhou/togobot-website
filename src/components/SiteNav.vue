@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import UiIcon from './UiIcon.vue';
 import { t, toggleLocale } from '../i18n.js';
 import { links } from '../content.js';
+import { cdnUrl } from '../imageSources.js';
 
 const scrolled = ref(false);
 
@@ -25,7 +26,7 @@ onBeforeUnmount(() => {
     <div class="container">
       <nav class="nav-shell">
         <a class="nav-brand" href="#top" aria-label="TogoBot">
-          <img src="/images/logo.png" alt="" width="30" height="40" />
+          <img :src="cdnUrl('/images/logo.png')" alt="" width="30" height="40" />
           <span>TogoBot</span>
         </a>
 
