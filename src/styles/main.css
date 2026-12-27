@@ -1414,13 +1414,97 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.cta-qr-btn {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 14px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.cta-qr-btn:hover,
+.cta-qr-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.75);
+}
+
 .cta-community img {
-  width: 112px;
+  width: 176px;
   height: auto;
   display: block;
   border-radius: 14px;
   background: #fff;
   padding: 6px;
+}
+
+.cta-qr-hint {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #d7e6f8;
+  font-size: 11.5px;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 二维码放大弹层 */
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 19, 33, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.qr-modal-card {
+  position: relative;
+  margin: 0;
+  padding: 18px 18px 14px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.qr-modal-card img {
+  display: block;
+  width: min(440px, 78vw);
+  height: auto;
+  border-radius: 12px;
+}
+
+.qr-modal-card figcaption {
+  margin-top: 12px;
+  color: #0b1b2e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.qr-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #0b1b2e;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .cta-community h3 {

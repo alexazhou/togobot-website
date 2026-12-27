@@ -285,6 +285,8 @@ export const content = {
       communityTitle: '加入微信交流群',
       communityText: '反馈问题、分享你的 AI 团队玩法。',
       qrAlt: '微信交流群二维码',
+      qrHint: '点击二维码放大',
+      qrClose: '关闭',
     },
 
     faq: {
@@ -620,6 +622,8 @@ export const content = {
       communityTitle: 'WeChat community',
       communityText: 'Report issues and share your AI team setups.',
       qrAlt: 'WeChat community QR code',
+      qrHint: 'Click to enlarge',
+      qrClose: 'Close',
     },
 
     faq: {
