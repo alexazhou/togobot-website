@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { t, locale } from '../i18n.js';
 import { blurStyle, dimsFor } from '../blurPlaceholders.js';
+import { webpFor } from '../imageSources.js';
 
 const activeIndex = ref(0);
 // 已加载完成的图片 src 集合：未加载完时 figure 显示模糊占位（is-loading → img opacity 0）
@@ -19,10 +20,11 @@ function selectTab(i) {
   activeIndex.value = i;
 }
 
+// 预加载走 WebP 源（与 <picture> 选中的源一致），避免把不会被显示的 PNG 也拉一遍
 function preload() {
   for (const tab of tabs.value) {
     const img = new Image();
-    img.src = tab.img;
+    img.src = webpFor(tab.img);
   }
 }
 
@@ -64,16 +66,18 @@ watch(locale, () => {
           :style="blurStyle(active.img)"
         >
           <Transition name="swap" mode="out-in">
-            <img
-              :key="active.id + active.img"
-              :src="active.img"
-              :alt="active.label"
-              :width="activeDims[0]"
-              :height="activeDims[1]"
-              loading="lazy"
-              decoding="async"
-              @load="onImgLoad(active.img)"
-            />
+            <picture :key="active.id + active.img">
+              <source :srcset="webpFor(active.img)" type="image/webp" />
+              <img
+                :src="active.img"
+                :alt="active.label"
+                :width="activeDims[0]"
+                :height="activeDims[1]"
+                loading="lazy"
+                decoding="async"
+                @load="onImgLoad(active.img)"
+              />
+            </picture>
           </Transition>
         </div>
       </div>

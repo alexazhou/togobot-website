@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { t } from '../i18n.js';
 import { blurStyle } from '../blurPlaceholders.js';
+import { webpFor } from '../imageSources.js';
 
 const shotImg = '/images/cn/active_list.png';
 const shotLoaded = ref(false);
@@ -23,15 +24,18 @@ const shotLoaded = ref(false);
           </div>
 
           <figure class="control-shot" style="margin: 0" :class="{ 'is-loading': !shotLoaded }" :style="blurStyle(shotImg)">
-            <img
-              :src="shotImg"
-              :alt="t().control.imgAlt"
-              width="2480"
-              height="1586"
-              loading="lazy"
-              decoding="async"
-              @load="shotLoaded = true"
-            />
+            <picture>
+              <source :srcset="webpFor(shotImg)" type="image/webp" />
+              <img
+                :src="shotImg"
+                :alt="t().control.imgAlt"
+                width="2480"
+                height="1586"
+                loading="lazy"
+                decoding="async"
+                @load="shotLoaded = true"
+              />
+            </picture>
           </figure>
         </div>
       </div>

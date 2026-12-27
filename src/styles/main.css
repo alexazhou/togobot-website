@@ -560,6 +560,10 @@ button {
   box-shadow: 0 50px 100px -50px rgba(11, 27, 46, 0.5), 0 0 0 1px rgba(223, 232, 243, 0.9);
 }
 
+.hero-art-frame picture {
+  display: block;
+}
+
 .hero-art-frame img {
   display: block;
   width: 100%;
@@ -671,6 +675,10 @@ button {
   background-position: center;
   background-repeat: no-repeat;
   border: 1px solid rgba(223, 232, 243, 0.9);
+}
+
+.showcase-figure picture {
+  display: block;
 }
 
 .showcase-figure img {
@@ -990,6 +998,10 @@ button {
 
 .control-shot:hover {
   transform: perspective(1400px) rotateY(0deg) rotateX(0deg);
+}
+
+.control-shot picture {
+  display: block;
 }
 
 .control-shot img {

@@ -4,6 +4,7 @@ import UiIcon from './UiIcon.vue';
 import { t } from '../i18n.js';
 import { links } from '../content.js';
 import { blurStyle } from '../blurPlaceholders.js';
+import { webpFor } from '../imageSources.js';
 
 const heroImg = '/images/hero-team.png';
 const heroLoaded = ref(false);
@@ -43,15 +44,18 @@ const heroLoaded = ref(false);
 
       <div class="hero-art" v-reveal="180">
         <div class="hero-art-frame" :class="{ 'is-loading': !heroLoaded }" :style="blurStyle(heroImg)">
-          <img
-            :src="heroImg"
-            :alt="t().hero.artAlt"
-            width="1408"
-            height="768"
-            fetchpriority="high"
-            decoding="async"
-            @load="heroLoaded = true"
-          />
+          <picture>
+            <source :srcset="webpFor(heroImg)" type="image/webp" />
+            <img
+              :src="heroImg"
+              :alt="t().hero.artAlt"
+              width="1408"
+              height="768"
+              fetchpriority="high"
+              decoding="async"
+              @load="heroLoaded = true"
+            />
+          </picture>
         </div>
         <span
           v-for="(chip, i) in t().hero.chips"
