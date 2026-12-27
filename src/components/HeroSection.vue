@@ -39,7 +39,7 @@ import { links } from '../content.js';
       <div class="hero-art" v-reveal="180">
         <div class="hero-art-frame">
           <img
-            src="/images/hero-team.jpg"
+            src="/images/hero-team.png"
             :alt="t().hero.artAlt"
             width="1280"
             height="698"

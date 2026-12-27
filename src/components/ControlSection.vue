@@ -19,7 +19,7 @@ import { t } from '../i18n.js';
 
           <figure class="control-shot" style="margin: 0">
             <img
-              src="/images/cn/active_list.jpg"
+              src="/images/cn/active_list.png"
               :alt="t().control.imgAlt"
               width="1400"
               height="895"
