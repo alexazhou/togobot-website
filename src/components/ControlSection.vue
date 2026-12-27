@@ -1,5 +1,10 @@
 <script setup>
+import { ref } from 'vue';
 import { t } from '../i18n.js';
+import { blurStyle } from '../blurPlaceholders.js';
+
+const shotImg = '/images/cn/active_list.png';
+const shotLoaded = ref(false);
 </script>
 
 <template>
@@ -17,13 +22,15 @@ import { t } from '../i18n.js';
             </ul>
           </div>
 
-          <figure class="control-shot" style="margin: 0">
+          <figure class="control-shot" style="margin: 0" :class="{ 'is-loading': !shotLoaded }" :style="blurStyle(shotImg)">
             <img
-              src="/images/cn/active_list.png"
+              :src="shotImg"
               :alt="t().control.imgAlt"
-              width="1400"
-              height="895"
+              width="2480"
+              height="1586"
               loading="lazy"
+              decoding="async"
+              @load="shotLoaded = true"
             />
           </figure>
         </div>

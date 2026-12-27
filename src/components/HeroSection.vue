@@ -1,7 +1,12 @@
 <script setup>
+import { ref } from 'vue';
 import UiIcon from './UiIcon.vue';
 import { t } from '../i18n.js';
 import { links } from '../content.js';
+import { blurStyle } from '../blurPlaceholders.js';
+
+const heroImg = '/images/hero-team.png';
+const heroLoaded = ref(false);
 </script>
 
 <template>
@@ -37,13 +42,15 @@ import { links } from '../content.js';
       </div>
 
       <div class="hero-art" v-reveal="180">
-        <div class="hero-art-frame">
+        <div class="hero-art-frame" :class="{ 'is-loading': !heroLoaded }" :style="blurStyle(heroImg)">
           <img
-            src="/images/hero-team.png"
+            :src="heroImg"
             :alt="t().hero.artAlt"
-            width="1280"
-            height="698"
+            width="1408"
+            height="768"
             fetchpriority="high"
+            decoding="async"
+            @load="heroLoaded = true"
           />
         </div>
         <span

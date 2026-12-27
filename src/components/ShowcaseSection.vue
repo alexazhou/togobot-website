@@ -1,11 +1,19 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { t, locale } from '../i18n.js';
+import { blurStyle, dimsFor } from '../blurPlaceholders.js';
 
 const activeIndex = ref(0);
+// 已加载完成的图片 src 集合：未加载完时 figure 显示模糊占位（is-loading → img opacity 0）
+const loadedSrcs = ref({});
+
+function onImgLoad(src) {
+  loadedSrcs.value[src] = true;
+}
 
 const tabs = computed(() => t().showcase.tabs);
 const active = computed(() => tabs.value[activeIndex.value] || tabs.value[0]);
+const activeDims = computed(() => dimsFor(active.value.img) || []);
 
 function selectTab(i) {
   activeIndex.value = i;
@@ -50,9 +58,22 @@ watch(locale, () => {
       </div>
 
       <div class="showcase-stage" v-reveal="120">
-        <div class="showcase-figure" :class="{ 'is-portrait': active.id === 'mobile' }">
+        <div
+          class="showcase-figure"
+          :class="{ 'is-portrait': active.id === 'mobile', 'is-loading': !loadedSrcs[active.img] }"
+          :style="blurStyle(active.img)"
+        >
           <Transition name="swap" mode="out-in">
-            <img :key="active.id + active.img" :src="active.img" :alt="active.label" loading="lazy" />
+            <img
+              :key="active.id + active.img"
+              :src="active.img"
+              :alt="active.label"
+              :width="activeDims[0]"
+              :height="activeDims[1]"
+              loading="lazy"
+              decoding="async"
+              @load="onImgLoad(active.img)"
+            />
           </Transition>
         </div>
       </div>

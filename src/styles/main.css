@@ -553,6 +553,9 @@ button {
   border-radius: 32px;
   overflow: hidden;
   background: #eef2f7;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 50px 100px -50px rgba(11, 27, 46, 0.5), 0 0 0 1px rgba(223, 232, 243, 0.9);
 }
@@ -561,6 +564,11 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  transition: opacity 0.45s var(--ease);
+}
+
+.hero-art-frame.is-loading img {
+  opacity: 0;
 }
 
 .hero-chip {
@@ -659,6 +667,9 @@ button {
   border-radius: 18px;
   overflow: hidden;
   background: #eaf1fa;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid rgba(223, 232, 243, 0.9);
 }
 
@@ -666,12 +677,21 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  transition: opacity 0.45s var(--ease);
+}
+
+/* 原图未加载完：显示背景里的模糊占位图（见 blurPlaceholders.js），原图隐藏，加载结束后淡入 */
+.showcase-figure.is-loading img {
+  opacity: 0;
 }
 
 .showcase-figure.is-portrait {
   display: flex;
   justify-content: center;
   background: radial-gradient(ellipse at 50% 40%, #ffffff, #e3eefb 78%);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .showcase-figure.is-portrait img {
@@ -959,6 +979,9 @@ button {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid rgba(127, 212, 255, 0.22);
   box-shadow: 0 46px 90px -40px rgba(0, 0, 0, 0.8), 0 0 0 8px rgba(127, 212, 255, 0.05);
   transform: perspective(1400px) rotateY(-3.5deg) rotateX(1deg);
@@ -973,6 +996,11 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  transition: opacity 0.45s var(--ease);
+}
+
+.control-shot.is-loading img {
+  opacity: 0;
 }
 
 /* ==========================================================================
