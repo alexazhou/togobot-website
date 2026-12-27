@@ -1,6 +1,6 @@
 // 图片的 CDN 基址：Cloudflare R2 公开地址（当前为 r2.dev 测试地址）。
 // 需要回退到同源静态图片（Cloudflare Pages 自带的 /images/...）时，把 IMAGE_BASE 设为 ''。
-export const IMAGE_BASE = 'https://pub-251cc6576f574545a807ee8b4173d622.r2.dev';
+export const IMAGE_BASE = 'https://images.togobot.org';
 
 // 逻辑路径（/images/xxx.png）→ 实际访问地址
 export function cdnUrl(src) {
